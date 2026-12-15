@@ -145,13 +145,13 @@
                 </a>
 
                 <!-- Menu Desktop (Limpo, sem Sócios ou Loja) -->
-                <nav class="hidden lg:flex items-center space-x-7">
-                    <a href="#inicio" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">Início</a>
-                    <a href="#jogos" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">Superliga 26/27</a>
-                    <a href="#elenco" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">Plantel & Stats</a>
-                    <a href="#historia" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">História & Troféus</a>
-                    <a href="#noticias" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">Notícias</a>
-                    <a href="#patrocinadores" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">Parceiros</a>
+                <nav id="desktop-nav" class="hidden lg:flex items-center space-x-2">
+                    <a href="#inicio" data-nav="inicio" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold text-white bg-white/10 transition-all">Início</a>
+                    <a href="#jogos" data-nav="jogos" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 transition-all">Superliga 26/27</a>
+                    <a href="#elenco" data-nav="elenco" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 transition-all">Plantel</a>
+                    <a href="#historia" data-nav="historia" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 transition-all">História</a>
+                    <a href="#noticias" data-nav="noticias" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 transition-all">Notícias</a>
+                    <a href="#patrocinadores" data-nav="patrocinadores" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 transition-all">Parceiros</a>
                 </nav>
 
                 <!-- Botões de Ação Desktop & Menu Mobile -->
@@ -454,11 +454,6 @@
                 </div>
             </div>
 
-            <!-- Resumo Rápido do Plantel (Barra estilo UmZero) -->
-            <div id="squad-summary-bar" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-8">
-                <!-- Preenchido dinamicamente via JavaScript -->
-            </div>
-
             <!-- Filtros por Posição -->
             <div class="flex flex-wrap items-center justify-between gap-4 mb-8 pb-4 border-b border-mica-border">
                 <div class="flex flex-wrap items-center gap-2">
@@ -468,8 +463,6 @@
                     <button type="button" onclick="filterSquad('Atacante')" class="squad-filter px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-mica-card text-gray-300 border border-mica-border hover:border-white transition-all">Atacante</button>
                 </div>
                 <span id="squad-count-label" class="text-xs text-mica-gray font-medium">A mostrar elementos por posição</span>
-            </div>
-                <span id="squad-count-label" class="text-xs text-mica-gray font-medium">A mostrar todos os elementos</span>
             </div>
 
             <!-- Grid de Jogadores Estilo UmZero.cv -->
@@ -592,7 +585,7 @@
                 </div>
             </div>
 
-            <!-- Grid de Notícias -->
+            <!-- Grelha de Notícias -->
             <div id="news-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <!-- Preenchido via JavaScript -->
             </div>
@@ -690,7 +683,7 @@
     <!-- ===================================================================== -->
     <!-- 8. FOOTER COMPLETO                                                    -->
     <!-- ===================================================================== -->
-    <footer class="bg-mica-black pt-16 pb-10 text-sm text-mica-gray">
+    <footer class="bg-mica-black pt-16 pb-24 lg:pb-10 text-sm text-mica-gray">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-mica-border">
                 
@@ -773,6 +766,39 @@
     </footer>
 
     <!-- ===================================================================== -->
+    <!-- BARRA DE NAVEGAÇÃO RÁPIDA MOBILE (BOTTOM NAV) + VOLTAR AO TOPO        -->
+    <!-- ===================================================================== -->
+    <nav aria-label="Navegação rápida mobile" class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-mica-black/95 backdrop-blur-md border-t border-mica-border px-2 py-2">
+        <div class="grid grid-cols-5 gap-1 text-center">
+            <a href="#inicio" data-nav="inicio" class="mobile-bottom-link flex flex-col items-center justify-center py-1.5 rounded-lg text-white bg-white/10">
+                <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                <span class="text-[10px] font-semibold">Início</span>
+            </a>
+            <a href="#jogos" data-nav="jogos" class="mobile-bottom-link flex flex-col items-center justify-center py-1.5 rounded-lg text-gray-400 hover:text-white">
+                <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                <span class="text-[10px] font-semibold">Jogos</span>
+            </a>
+            <a href="#elenco" data-nav="elenco" class="mobile-bottom-link flex flex-col items-center justify-center py-1.5 rounded-lg text-gray-400 hover:text-white">
+                <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                <span class="text-[10px] font-semibold">Plantel</span>
+            </a>
+            <a href="#historia" data-nav="historia" class="mobile-bottom-link flex flex-col items-center justify-center py-1.5 rounded-lg text-gray-400 hover:text-white">
+                <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+                <span class="text-[10px] font-semibold">Troféus</span>
+            </a>
+            <a href="#noticias" data-nav="noticias" class="mobile-bottom-link flex flex-col items-center justify-center py-1.5 rounded-lg text-gray-400 hover:text-white">
+                <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
+                <span class="text-[10px] font-semibold">Notícias</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Botão Flutuante Voltar ao Topo -->
+    <button type="button" id="back-to-top-btn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" aria-label="Voltar ao topo" class="hidden fixed bottom-20 lg:bottom-6 right-5 z-40 p-3 rounded-full bg-white text-black hover:bg-mica-silver shadow-xl border border-gray-300 transition-all">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"/></svg>
+    </button>
+
+    <!-- ===================================================================== -->
     <!-- MODAIS INTERATIVOS (LEITURA DE NOTÍCIA E EDITOR JSON DA ÉPOCA)        -->
     <!-- ===================================================================== -->
     
@@ -784,12 +810,19 @@
             </button>
             <span id="modal-news-category" class="text-xs font-bold uppercase tracking-widest text-mica-silver">Categoria</span>
             <h3 id="modal-news-title" class="text-2xl sm:text-3xl font-bold text-white mt-2 leading-tight">Título da Notícia</h3>
-            <p id="modal-news-date" class="text-xs text-mica-gray mt-2 pb-4 border-b border-mica-border">Data</p>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-mica-gray mt-2 pb-4 border-b border-mica-border">
+                <span id="modal-news-date">Data</span>
+                <span id="modal-news-source-badge" class="text-mica-silver font-semibold">Fonte Oficial</span>
+            </div>
             <div id="modal-news-body" class="text-sm sm:text-base text-gray-200 space-y-4 mt-5 leading-relaxed">
                 <!-- Conteúdo completo da notícia -->
             </div>
-            <div class="mt-6 pt-4 border-t border-mica-border flex justify-end">
-                <button onclick="closeModal('news-modal')" class="px-5 py-2 rounded-lg bg-mica-black border border-mica-border text-white hover:border-white text-xs font-semibold">
+            <div class="mt-6 pt-4 border-t border-mica-border flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                <a id="modal-news-source-link" href="https://umzero.cv/competicao/8d2fa1e1-6961-4777-8bab-3537a9cdc920" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-white text-black hover:bg-mica-silver text-xs font-display font-bold uppercase tracking-wider transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                    <span id="modal-news-source-label">Verificar Notícia na Fonte Oficial ↗</span>
+                </a>
+                <button onclick="closeModal('news-modal')" class="px-5 py-2.5 rounded-lg bg-mica-black border border-mica-border text-white hover:border-white text-xs font-semibold">
                     Fechar Artigo
                 </button>
             </div>
@@ -846,7 +879,7 @@
     <!-- JAVASCRIPT: DADOS DA ÉPOCA, PLANTEL UMZERO, JSON EDITOR E COUNTDOWN   -->
     <!-- ===================================================================== -->
     <script>
-        const STORAGE_KEY = 'aam_soncent_superliga_2026_2027_v4';
+        const STORAGE_KEY = 'aam_soncent_superliga_2026_2027_v5';
 
         // Função de cópia segura compatível com todos os navegadores
         function cloneData(obj) {
@@ -854,57 +887,60 @@
         }
 
         // =====================================================================
-        // FONTE DE DADOS DA ÉPOCA & PLANTEL (ESTRUTURA UMZERO.CV)
+        // FONTE DE DADOS OFICIAIS DA ÉPOCA & PLANTEL (UMZERO.CV / AFSV 2026/27)
         // =====================================================================
         const DEFAULT_SEASON_DATA = {
             competition: 'Soncent Superliga 2026/2027',
             sourceUrl: 'https://umzero.cv/competicao/8d2fa1e1-6961-4777-8bab-3537a9cdc920',
-            bannerText: 'Soncent Superliga 2026/2027 • 1.ª Jornada disputada em dezembro de 2026 (Mindelense 4-0 Académica do Mindelo) • Próxima: 2.ª Jornada',
+            bannerText: 'Soncent Superliga 2026/2027 • 1.ª Jornada concluída (12 e 13 Dez 2026) • Próxima: 2.ª Jornada (19–20 Dez • Calendário oficial AFSV no UmZero.cv)',
             heroNextMatch: {
                 competition: 'Soncent Superliga 2026/2027',
-                round: '2.ª Jornada',
+                round: '2.ª Jornada • A Confirmar AFSV',
                 homeName: 'Académica do Mindelo',
                 homeAbbr: 'AAM',
-                homeTag: 'Casa',
-                awayName: 'Batuque FC',
-                awayAbbr: 'BFC',
-                awayTag: 'Fora',
-                hour: '16:00',
+                homeTag: 'Micá',
+                awayName: 'Adversário 2.ª Jornada',
+                awayAbbr: 'AFSV',
+                awayTag: 'Calendário Oficial',
+                hour: 'Fim de Semana',
                 stadium: 'Estádio Municipal Adérito Sena, Mindelo',
-                daysFromNow: 6
+                daysFromNow: 5
             },
             proximos: [
                 {
                     comp: 'Soncent Superliga 2026/2027',
-                    jornada: '2.ª Jornada',
+                    jornada: '2.ª Jornada • A Confirmar AFSV',
                     home: 'Académica do Mindelo',
                     homeAbbr: 'AAM',
-                    away: 'Batuque FC',
-                    awayAbbr: 'BFC',
-                    date: 'Domingo • 16:00',
-                    stadium: 'Estádio Municipal Adérito Sena',
+                    away: 'Adversário 2.ª Jornada (AFSV)',
+                    awayAbbr: 'AFSV',
+                    date: '19 ou 20 Dez 2026 • Horário a definir',
+                    stadium: 'Estádio Municipal Adérito Sena • Ver UmZero.cv',
+                    sourceUrl: 'https://umzero.cv/competicao/8d2fa1e1-6961-4777-8bab-3537a9cdc920',
                     highlight: true
                 },
                 {
                     comp: 'Soncent Superliga 2026/2027',
-                    jornada: '3.ª Jornada',
-                    home: 'FC Derby',
-                    homeAbbr: 'FCD',
-                    away: 'Académica do Mindelo',
-                    awayAbbr: 'AAM',
-                    date: 'Sábado • 16:00',
-                    stadium: 'Estádio Municipal Adérito Sena',
+                    jornada: '1.ª Jornada • Jogo Adiado',
+                    home: 'Ribeira Bote',
+                    homeAbbr: 'RB',
+                    away: 'Salamansa',
+                    awayAbbr: 'SAL',
+                    date: 'Nova data a agendar pela AFSV',
+                    stadium: 'Adiado por falta de nomeação de arbitragem',
+                    sourceUrl: 'https://noticiasdonorte.publ.cv/26312/mindelense-goleia-academica-amarante-vence-batuque-e-derby-deixa-escapar-vitoria-na-estreia-do-soncent-superliga/',
                     highlight: false
                 },
                 {
                     comp: 'Soncent Superliga 2026/2027',
-                    jornada: '4.ª Jornada',
+                    jornada: '3.ª Jornada • A Confirmar AFSV',
                     home: 'Académica do Mindelo',
                     homeAbbr: 'AAM',
-                    away: 'Amarante',
-                    awayAbbr: 'AMA',
-                    date: 'Domingo • 14:00',
-                    stadium: 'Estádio Municipal Adérito Sena',
+                    away: 'Adversário 3.ª Jornada (AFSV)',
+                    awayAbbr: 'AFSV',
+                    date: 'Dezembro 2026 • Calendário oficial AFSV',
+                    stadium: 'Estádio Municipal Adérito Sena • Ver UmZero.cv',
+                    sourceUrl: 'https://umzero.cv/competicao/8d2fa1e1-6961-4777-8bab-3537a9cdc920',
                     highlight: false
                 }
             ],
@@ -919,7 +955,7 @@
                     awayAbbr: 'AAM',
                     scoreAway: 0,
                     status: 'Encerrado • 1.ª Jornada',
-                    scorers: 'Abertura da Soncent Superliga 2026/2027 no Mindelo'
+                    scorers: 'Golos: Érick Conceição (28\'), Aloísio Rocha (49\'), Ailton Martins (57\') e Mauro Da Cruz (90\')'
                 },
                 {
                     comp: 'Soncent Superliga 2026/2027',
@@ -931,29 +967,29 @@
                     awayAbbr: 'FDN',
                     scoreAway: 1,
                     status: 'Empate • 1.ª Jornada',
-                    scorers: 'Resultado da ronda inaugural em São Vicente'
+                    scorers: 'Golos: Drissa Sanogo (11\' FCD) • Kevin Santos (58\' FDN)'
                 },
                 {
                     comp: 'Soncent Superliga 2026/2027',
                     jornada: '1.ª Jornada (13 Dez 2026)',
-                    home: 'Batuque FC',
-                    homeAbbr: 'BFC',
-                    scoreHome: 0,
-                    away: 'Amarante',
-                    awayAbbr: 'AMA',
+                    home: 'Amarante',
+                    homeAbbr: 'AMA',
+                    scoreHome: 2,
+                    away: 'Batuque FC',
+                    awayAbbr: 'BFC',
                     scoreAway: 1,
                     status: 'Encerrado • 1.ª Jornada',
-                    scorers: 'Ronda de abertura • Soncent Superliga'
+                    scorers: 'Golos: Riven (33\') e Dicha (84\' AMA) • Larry (11\' g.p. BFC)'
                 }
             ],
             classificacao: [
                 { pos: 1, club: 'CS Mindelense', j: 1, v: 1, e: 0, d: 0, gm: 4, gs: 0, pts: 3, isMica: false },
-                { pos: 2, club: 'Amarante', j: 1, v: 1, e: 0, d: 0, gm: 1, gs: 0, pts: 3, isMica: false },
+                { pos: 2, club: 'Amarante', j: 1, v: 1, e: 0, d: 0, gm: 2, gs: 1, pts: 3, isMica: false },
                 { pos: 3, club: 'FC Derby', j: 1, v: 0, e: 1, d: 0, gm: 1, gs: 1, pts: 1, isMica: false },
                 { pos: 4, club: 'Falcões do Norte', j: 1, v: 0, e: 1, d: 0, gm: 1, gs: 1, pts: 1, isMica: false },
-                { pos: 5, club: 'Salamansa', j: 0, v: 0, e: 0, d: 0, gm: 0, gs: 0, pts: 0, isMica: false },
-                { pos: 6, club: 'Ribeira Bote', j: 0, v: 0, e: 0, d: 0, gm: 0, gs: 0, pts: 0, isMica: false },
-                { pos: 7, club: 'Batuque FC', j: 1, v: 0, e: 0, d: 1, gm: 0, gs: 1, pts: 0, isMica: false },
+                { pos: 5, club: 'Ribeira Bote', j: 0, v: 0, e: 0, d: 0, gm: 0, gs: 0, pts: 0, isMica: false },
+                { pos: 6, club: 'Salamansa', j: 0, v: 0, e: 0, d: 0, gm: 0, gs: 0, pts: 0, isMica: false },
+                { pos: 7, club: 'Batuque FC', j: 1, v: 0, e: 0, d: 1, gm: 1, gs: 2, pts: 0, isMica: false },
                 { pos: 8, club: 'Académica do Mindelo', j: 1, v: 0, e: 0, d: 1, gm: 0, gs: 4, pts: 0, isMica: true }
             ],
             plantel: [
@@ -1035,15 +1071,15 @@
 
             updateCountdown();
             switchMatchTab(currentMatchTab);
-            renderSquadSummary();
             filterSquad(currentSquadCategory);
         }
 
-        // 1. MENU MOBILE TOGGLE
+        // 1. MENU MOBILE TOGGLE & NAVEGAÇÃO INTELIGENTE (SCROLLSPY + TOPO)
         const mobileMenuBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
         const iconOpen = document.getElementById('menu-icon-open');
         const iconClose = document.getElementById('menu-icon-close');
+        const backToTopBtn = document.getElementById('back-to-top-btn');
 
         mobileMenuBtn.addEventListener('click', () => {
             mobileMenu.classList.toggle('hidden');
@@ -1058,6 +1094,48 @@
                 iconClose.classList.add('hidden');
             });
         });
+
+        function updateActiveNavOnScroll() {
+            const scrollPos = window.scrollY;
+            if (backToTopBtn) {
+                if (scrollPos > 450) {
+                    backToTopBtn.classList.remove('hidden');
+                } else {
+                    backToTopBtn.classList.add('hidden');
+                }
+            }
+
+            const sectionIds = ['inicio', 'jogos', 'elenco', 'historia', 'noticias', 'patrocinadores'];
+            let activeId = 'inicio';
+
+            sectionIds.forEach(id => {
+                const sec = document.getElementById(id);
+                if (sec && scrollPos >= sec.offsetTop - 160) {
+                    activeId = id;
+                }
+            });
+
+            document.querySelectorAll('.nav-link').forEach(link => {
+                if (link.getAttribute('data-nav') === activeId) {
+                    link.classList.add('text-white', 'bg-white/10', 'font-semibold');
+                    link.classList.remove('text-gray-300', 'font-medium');
+                } else {
+                    link.classList.remove('text-white', 'bg-white/10', 'font-semibold');
+                    link.classList.add('text-gray-300', 'font-medium');
+                }
+            });
+
+            document.querySelectorAll('.mobile-bottom-link').forEach(link => {
+                if (link.getAttribute('data-nav') === activeId) {
+                    link.classList.add('text-white', 'bg-white/10');
+                    link.classList.remove('text-gray-400');
+                } else {
+                    link.classList.remove('text-white', 'bg-white/10');
+                    link.classList.add('text-gray-400');
+                }
+            });
+        }
+        window.addEventListener('scroll', updateActiveNavOnScroll, { passive: true });
 
         // 2. COUNTDOWN PARA O PRÓXIMO JOGO
         function updateCountdown() {
@@ -1099,6 +1177,7 @@
                 (seasonData.proximos || []).forEach(m => {
                     const homeIsMica = m.homeAbbr === 'AAM' || m.home.toLowerCase().includes('académica');
                     const awayIsMica = m.awayAbbr === 'AAM' || m.away.toLowerCase().includes('académica');
+                    const matchUrl = m.sourceUrl || seasonData.sourceUrl || 'https://umzero.cv/competicao/8d2fa1e1-6961-4777-8bab-3537a9cdc920';
                     grid.innerHTML += `
                         <div class="bg-mica-card border ${m.highlight ? 'border-white' : 'border-mica-border'} rounded-2xl p-6 flex flex-col justify-between silver-glow">
                             <div>
@@ -1120,9 +1199,12 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="pt-4 border-t border-mica-border text-center text-xs text-mica-gray space-y-1">
+                            <div class="pt-4 border-t border-mica-border text-center text-xs text-mica-gray space-y-2">
                                 <p class="text-white font-semibold">${m.date}</p>
                                 <p>${m.stadium}</p>
+                                <a href="${matchUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] text-mica-silver hover:text-white underline underline-offset-2 pt-1">
+                                    Conferir calendário oficial ↗
+                                </a>
                             </div>
                         </div>
                     `;
@@ -1222,46 +1304,6 @@
             return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
         }
 
-        function renderSquadSummary() {
-            const members = seasonData.plantel || [];
-            const players = members.filter(m => m.role !== 'Equipa Técnica');
-            const totalGolos = players.reduce((acc, p) => acc + (Number(p.golos) || 0), 0);
-            const totalAssists = players.reduce((acc, p) => acc + (Number(p.assistencias) || 0), 0);
-            const jogosDisputados = Math.max(0, ...players.map(p => Number(p.jogos) || 0));
-
-            const bar = document.getElementById('squad-summary-bar');
-            bar.innerHTML = `
-                <div class="bg-mica-card border border-mica-border rounded-xl p-4 flex items-center justify-between">
-                    <div>
-                        <span class="block text-[11px] uppercase tracking-wider text-mica-gray">Atletas Inscritos</span>
-                        <span class="font-display text-2xl font-bold text-white">${players.length}</span>
-                    </div>
-                    <span class="text-xs font-bold px-2.5 py-1 rounded bg-white/10 text-white">2026/27</span>
-                </div>
-                <div class="bg-mica-card border border-mica-border rounded-xl p-4 flex items-center justify-between">
-                    <div>
-                        <span class="block text-[11px] uppercase tracking-wider text-mica-gray">Jogos na Superliga</span>
-                        <span class="font-display text-2xl font-bold text-white">${jogosDisputados}</span>
-                    </div>
-                    <span class="text-xs font-bold px-2.5 py-1 rounded bg-white/10 text-mica-silver">SV</span>
-                </div>
-                <div class="bg-mica-card border border-mica-border rounded-xl p-4 flex items-center justify-between">
-                    <div>
-                        <span class="block text-[11px] uppercase tracking-wider text-mica-gray">Golos Marcados</span>
-                        <span class="font-display text-2xl font-bold text-white">${totalGolos}</span>
-                    </div>
-                    <span class="text-xs font-bold px-2.5 py-1 rounded bg-white/10 text-mica-silver">AAM</span>
-                </div>
-                <div class="bg-mica-card border border-mica-border rounded-xl p-4 flex items-center justify-between">
-                    <div>
-                        <span class="block text-[11px] uppercase tracking-wider text-mica-gray">Assistências</span>
-                        <span class="font-display text-2xl font-bold text-white">${totalAssists}</span>
-                    </div>
-                    <span class="text-xs font-bold px-2.5 py-1 rounded bg-white/10 text-mica-silver">Stats</span>
-                </div>
-            `;
-        }
-
         function filterSquad(category) {
             currentSquadCategory = category;
 
@@ -1336,13 +1378,13 @@
                             </div>
                         </div>
 
-                        <!-- Rodapé da Ficha -->
-                        <div class="px-4 py-2.5 bg-mica-card border-t border-mica-border flex items-center justify-between text-[11px]">
-                            <span class="text-mica-gray flex items-center gap-1.5">
-                                <span class="w-1.5 h-1.5 rounded-full ${player.titular ? 'bg-white' : 'bg-gray-500'}"></span>
-                                ${player.titular ? '1.ª Jornada • Utilizado' : 'Plantel 2026/2027'}
+                        <!-- Rodapé do Cartão Estilo UmZero.cv -->
+                        <div class="px-5 py-3 bg-mica-dark border-t border-mica-border flex items-center justify-between text-[11px]">
+                            <span class="inline-flex items-center gap-1.5 text-gray-300 font-medium">
+                                <span class="w-2 h-2 rounded-full ${player.titular ? 'bg-white' : 'bg-gray-600'}"></span>
+                                ${player.titular ? 'Titular habitual' : 'Convocado 26/27'}
                             </span>
-                            <a href="https://umzero.cv/competicao/8d2fa1e1-6961-4777-8bab-3537a9cdc920" target="_blank" rel="noopener noreferrer" class="text-white hover:text-mica-silver font-semibold">
+                            <a href="https://umzero.cv/competicao/8d2fa1e1-6961-4777-8bab-3537a9cdc920" target="_blank" rel="noopener noreferrer" class="text-mica-silver hover:text-white font-semibold">
                                 UmZero ↗
                             </a>
                         </div>
@@ -1351,42 +1393,47 @@
             }).join('');
         }
 
-        // 5. NOTÍCIAS DA MICÁ
+        // 5. NOTÍCIAS VERIFICADAS DA MICÁ & SONCENT SUPERLIGA (COM FONTES REAIS)
         const newsArticles = [
             {
                 id: 1,
                 category: 'Soncent Superliga 2026/2027',
-                date: 'Dezembro 2026 • Mindelo',
-                title: 'Arranque da Soncent Superliga 2026/2027 e foco total na reação da Micá',
-                excerpt: 'Após a jornada inaugural disputada no Mindelo, a Associação Académica do Mindelo prepara a resposta no Estádio Adérito Sena.',
+                date: '12 Dezembro 2026 • Mindelo',
+                sourceName: 'UmZero.cv (Notícia Oficial)',
+                sourceUrl: 'https://umzero.cv/noticia/1f244a8f-1237-4bb6-a1cc-fdb2f2a5c727',
+                title: 'Soncent Superliga: Mindelense vence Académica no clássico da jornada inaugural',
+                excerpt: 'Clássico de São Vicente abriu a época 2026/2027 no Estádio Adérito Sena (4-0). Micá foca agora na recuperação para a 2.ª jornada.',
                 content: [
-                    'A Soncent Superliga 2026/2027 arrancou no Mindelo com a 1.ª jornada do Campeonato Regional de São Vicente, acompanhada ao minuto no portal UmZero.cv.',
-                    'Na ronda de abertura, a Académica do Mindelo teve um início difícil frente ao CS Mindelense (0-4), num arranque de época que exige união, trabalho intenso nos treinos e apoio da massa associativa.',
-                    'A equipa técnica e os jogadores já concentram atenções na 2.ª jornada, determinados em somar os primeiros pontos e afirmar a identidade da Briosa no Estádio Municipal Adérito Sena.'
+                    'A Soncent Superliga 2026/2027 arrancou no sábado, 12 de dezembro de 2026, com o grande clássico de São Vicente entre CS Mindelense e Associação Académica do Mindelo.',
+                    'Numa tarde de estreia no Estádio Municipal Adérito Sena, o Mindelense levou a melhor por 4-0, com golos de Érick Conceição (28\'), Aloísio Rocha (49\'), Ailton Martins (57\') e Mauro Da Cruz (90\').',
+                    'A equipa técnica e o plantel da Briosa já trabalham focados na 2.ª jornada do campeonato regional para conquistar os primeiros pontos na prova.'
                 ]
             },
             {
                 id: 2,
-                category: 'Formação & Futuro',
-                date: 'Dezembro 2026 • São Vicente',
-                title: 'Escola Académica do Mindelo reforça captação de talentos mindelenses',
-                excerpt: 'Jovens atletas de São Vicente consolidam o trabalho de base da Associação Académica do Mindelo.',
+                category: 'Contas da 1.ª Jornada',
+                date: '14 Dezembro 2026 • São Vicente',
+                sourceName: 'Notícias do Norte CV',
+                sourceUrl: 'https://noticiasdonorte.publ.cv/26312/mindelense-goleia-academica-amarante-vence-batuque-e-derby-deixa-escapar-vitoria-na-estreia-do-soncent-superliga/',
+                title: 'Resumo da ronda inaugural: Amarante vence Batuque (2-1) e Derby empata (1-1)',
+                excerpt: 'Amarante virou frente ao Batuque, Derby e Falcões do Norte dividiram pontos e o Ribeira Bote – Salamansa foi adiado.',
                 content: [
-                    'Fiel à sua matriz histórica de formação desportiva e académica, a Associação Académica do Mindelo mantém o foco nos escalões jovens em São Vicente.',
-                    'O projeto visa não apenas descobrir futuros talentos para a equipa sénior da Micá na Soncent Superliga, mas também acompanhar o percurso escolar e humano dos atletas.',
-                    'Os treinos decorrem com acompanhamento técnico regular no Mindelo.'
+                    'Além do clássico inaugural, a 1.ª jornada da Soncent Superliga 2026/2027 ficou marcada pelo empate 1-1 entre FC Derby (golo de Drissa Sanogo aos 11\') e Falcões do Norte (Kevin Santos aos 58\').',
+                    'No domingo, 13 de dezembro, o Amarante venceu o Batuque FC por 2-1 com reviravolta construída por Riven (33\') e Dicha (84\'), depois de Larry ter inaugurado o marcador de grande penalidade (11\').',
+                    'Já o duelo entre Ribeira Bote e Salamansa não se realizou após decisão do Conselho Regional de Arbitragem de São Vicente de não nomear equipa de arbitragem, aguardando nova data pela AFSV.'
                 ]
             },
             {
                 id: 3,
-                category: 'Dados & Estatísticas',
+                category: 'Tabela & Estatísticas',
                 date: 'Época 2026/2027 • UmZero.cv',
-                title: 'Acompanha as estatísticas individuais da Micá sincronizadas com o UmZero.cv',
-                excerpt: 'Jogos disputados, minutos em campo, golos e assistências do plantel alvinegro disponíveis no portal.',
+                sourceName: 'UmZero.cv • Página Oficial da Competição',
+                sourceUrl: 'https://umzero.cv/competicao/8d2fa1e1-6961-4777-8bab-3537a9cdc920',
+                title: 'Acompanha calendário oficial, resultados e estatísticas da Micá no UmZero.cv',
+                excerpt: 'Consulta em tempo real a atualização da 2.ª jornada, classificação regional e fichas individuais dos 20 atletas.',
                 content: [
-                    'Os adeptos e simpatizantes da Associação Académica do Mindelo podem acompanhar os números do plantel ao longo da Soncent Superliga 2026/2027.',
-                    'A secção Plantel & Estatísticas apresenta os dados individuais de cada atleta e liga diretamente à página oficial da competição no UmZero Cabo Verde.',
-                    'Sempre que houver atualização de jornada, basta abrir o editor JSON no topo do site para atualizar resultados, tabela e estatísticas dos jogadores.'
+                    'Todos os jogos, horários oficiais definidos pela Associação Regional de Futebol de São Vicente (AFSV) e estatísticas individuais dos atletas da Académica do Mindelo são publicados na página oficial da competição no UmZero.cv.',
+                    'Podes clicar no link de verificação abaixo para abrir diretamente a tabela e o calendário atualizado da Soncent Superliga 2026/2027.'
                 ]
             }
         ];
@@ -1403,11 +1450,18 @@
                         <h3 class="text-xl font-bold text-white leading-snug mb-3">${article.title}</h3>
                         <p class="text-sm text-mica-gray leading-relaxed">${article.excerpt}</p>
                     </div>
-                    <div class="mt-6 pt-4 border-t border-mica-border">
+                    <div class="mt-6 pt-4 border-t border-mica-border flex flex-col gap-2.5">
                         <button onclick="openNewsModal(${article.id})" class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-white hover:text-mica-silver transition-colors">
-                            Ler notícia completa
+                            Ler resumo completo
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                         </button>
+                        <a href="${article.sourceUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between px-3 py-2 rounded-lg bg-mica-black border border-mica-border hover:border-white text-[11px] font-semibold text-mica-silver hover:text-white transition-all">
+                            <span class="flex items-center gap-1.5">
+                                <svg class="w-3.5 h-3.5 text-white flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                Verificar fonte: ${article.sourceName}
+                            </span>
+                            <span>↗</span>
+                        </a>
                     </div>
                 </article>
             `).join('');
@@ -1422,6 +1476,9 @@
             document.getElementById('modal-news-category').textContent = article.category;
             document.getElementById('modal-news-title').textContent = article.title;
             document.getElementById('modal-news-date').textContent = article.date;
+            document.getElementById('modal-news-source-badge').textContent = 'Fonte: ' + article.sourceName;
+            document.getElementById('modal-news-source-link').href = article.sourceUrl;
+            document.getElementById('modal-news-source-label').textContent = 'Ler na Fonte Original (' + article.sourceName + ') ↗';
             document.getElementById('modal-news-body').innerHTML = article.content.map(p => `<p>${p}</p>`).join('');
 
             const modal = document.getElementById('news-modal');

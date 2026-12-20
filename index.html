@@ -77,6 +77,11 @@
             border-color: #FFFFFF;
         }
 
+        /* Proteção visual: oculta gestão e sincronização para o público */
+        body:not(.is-admin) .admin-only {
+            display: none !important;
+        }
+
         #snow-canvas {
             position: fixed;
             inset: 0;
@@ -159,7 +164,7 @@
 
                 <!-- Botões de Ação Desktop & Menu Mobile -->
                 <div class="flex items-center gap-2">
-                    <span id="sync-status-badge" class="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-mica-card border border-mica-border text-[11px] font-semibold text-mica-silver">
+                    <span id="sync-status-badge" class="admin-only hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-mica-card border border-mica-border text-[11px] font-semibold text-mica-silver">
                         <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
                         <span id="sync-label">Cache Local</span>
                     </span>
@@ -173,7 +178,7 @@
                         UmZero.cv Ao Vivo ↗
                     </a>
 
-                    <button type="button" onclick="openJsonModal()" title="Atualizar Dados da Época (JSON)" class="hidden sm:inline-flex items-center gap-1.5 bg-mica-card hover:bg-mica-border text-gray-200 border border-mica-border hover:border-white font-display font-bold text-xs px-3.5 py-2.5 rounded-lg transition-all uppercase tracking-wider">
+                    <button type="button" onclick="openJsonModal()" title="Atualizar Dados da Época (JSON)" class="admin-only hidden sm:inline-flex items-center gap-1.5 bg-mica-card hover:bg-mica-border text-gray-200 border border-mica-border hover:border-white font-display font-bold text-xs px-3.5 py-2.5 rounded-lg transition-all uppercase tracking-wider">
                         <svg class="w-4 h-4 text-mica-silver" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                         Dados JSON
                     </button>
@@ -202,7 +207,7 @@
                 <a href="https://umzero.cv/jogo/8935b84c-8fdf-421e-b0d1-b405eb96d118" target="_blank" rel="noopener noreferrer" class="w-full bg-white text-black font-display font-bold py-3 rounded-lg text-center text-sm uppercase">
                     UmZero.cv Ao Vivo ↗
                 </a>
-                <button type="button" onclick="openJsonModal()" class="w-full bg-mica-card border border-white/40 text-white font-display font-bold py-3 rounded-lg text-center text-sm uppercase">
+                <button type="button" onclick="openJsonModal()" class="admin-only hidden w-full bg-mica-card border border-white/40 text-white font-display font-bold py-3 rounded-lg text-center text-sm uppercase">
                     Atualizar Dados (JSON)
                 </button>
             </div>
@@ -225,7 +230,7 @@
                 </span>
             </div>
             <div class="flex items-center gap-3 flex-shrink-0">
-                <span id="last-sync-text" class="text-mica-gray text-[11px]">Última atualização: --:--:--</span>
+                <span id="last-sync-text" class="admin-only hidden text-mica-gray text-[11px]">Última atualização: --:--:--</span>
                 <a href="https://umzero.cv/" target="_blank" rel="noopener noreferrer" class="text-white hover:text-mica-silver font-semibold underline underline-offset-2">
                     UmZero.cv →
                 </a>
@@ -409,11 +414,11 @@
                 </div>
             </div>
 
-            <div class="bg-mica-card/90 border border-mica-border rounded-xl p-4 mb-8 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs text-mica-gray">
+            <div class="admin-only hidden bg-mica-card/90 border border-mica-border rounded-xl p-4 mb-8 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs text-mica-gray">
                 <div class="flex items-start sm:items-center gap-2.5">
                     <svg class="w-4 h-4 text-white flex-shrink-0 mt-0.5 sm:mt-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                     <span>
-                        <strong class="text-white">Filtro Exclusivo AAM:</strong> Nas abas de jogos e resultados são exibidos apenas confrontos da <strong class="text-white">Associação Académica do Mindelo</strong>. A tabela regional mantém todas as equipas da <strong class="text-white">Soncent Superliga 2026/2027</strong>.
+                        <strong class="text-white">Modo Administrador:</strong> Filtro exclusivo AAM ativo nas abas de jogos/resultados. Sincronização em tempo real com <strong class="text-white">competicoes/soncent-26-27</strong>.
                     </span>
                 </div>
                 <button type="button" onclick="openJsonModal()" class="text-white hover:text-mica-silver font-semibold whitespace-nowrap self-start md:self-auto">
@@ -447,7 +452,7 @@
                         <span>Ver Plantel & Estatísticas Ao Vivo no UmZero.cv</span>
                         <span>↗</span>
                     </a>
-                    <button type="button" onclick="openJsonModal()" class="inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl bg-mica-card border border-mica-border hover:border-white text-white font-display font-bold text-xs uppercase tracking-wider transition-all">
+                    <button type="button" onclick="openJsonModal()" class="admin-only hidden inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl bg-mica-card border border-mica-border hover:border-white text-white font-display font-bold text-xs uppercase tracking-wider transition-all">
                         Atualizar Ficha JSON
                     </button>
                 </div>
@@ -755,8 +760,8 @@
         </div>
     </div>
 
-    <!-- Modal JSON + Firestore -->
-    <div id="json-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+    <!-- Modal JSON + Firestore (Apenas Administrador) -->
+    <div id="json-modal" class="admin-only fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
         <div class="bg-mica-card border border-white/50 rounded-2xl max-w-3xl w-full p-6 sm:p-7 shadow-2xl relative max-h-[92vh] flex flex-col animate-fade-in">
             <button onclick="closeModal('json-modal')" aria-label="Fechar" class="absolute top-4 right-4 text-gray-400 hover:text-white p-1">✕</button>
 
@@ -801,6 +806,10 @@
         const STORAGE_KEY = 'aam_soncent_superliga_2026_2027_v6';
         const CHANNEL_NAME = 'aam_realtime_sync_v6';
         const DOC_PATH = ['competicoes', 'soncent-26-27'];
+        const ADMIN_SESSION_KEY = 'aam_admin_unlocked_v1';
+        // Substitui pelo SHA-256 hex do teu PIN de administrador
+        const ADMIN_PIN_HASH = 'REPLACE_WITH_SHA256_HEX_OF_YOUR_ADMIN_PIN';
+
         const FIREBASE_CONFIG = {
             apiKey: "AIzaSyD9GrX4QgV5NA5-2kkiDr4eRENsdJQR6OU",
             authDomain: "academica-mindelo.firebaseapp.com",
@@ -812,6 +821,37 @@
         };
 
         function cloneData(obj) { return JSON.parse(JSON.stringify(obj)); }
+
+        async function sha256Hex(text) {
+            const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+            return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        function isAdmin() {
+            return sessionStorage.getItem(ADMIN_SESSION_KEY) === '1';
+        }
+
+        function applyAdminVisibility() {
+            const active = isAdmin();
+            document.body.classList.toggle('is-admin', active);
+            document.querySelectorAll('.admin-only').forEach(el => {
+                if (el.id !== 'json-modal') el.classList.toggle('hidden', !active);
+            });
+            if (!active) closeModal('json-modal');
+        }
+
+        async function promptAdminUnlock() {
+            const pin = window.prompt('PIN de administrador:');
+            if (!pin) return;
+            const digest = await sha256Hex(pin.trim());
+            if (ADMIN_PIN_HASH !== 'REPLACE_WITH_SHA256_HEX_OF_YOUR_ADMIN_PIN' && digest === ADMIN_PIN_HASH) {
+                sessionStorage.setItem(ADMIN_SESSION_KEY, '1');
+                applyAdminVisibility();
+                showToast('Modo Administrador', 'Controlos de dados e sincronização ativados nesta sessão.');
+            } else {
+                showToast('Acesso negado', 'PIN inválido ou hash de administrador não configurado.');
+            }
+        }
 
         const DEFAULT_SEASON_DATA = {
             competition: 'Soncent Superliga 2026/2027',
@@ -1145,13 +1185,19 @@
             const m = document.getElementById('news-modal'); m.classList.remove('hidden'); m.classList.add('flex');
         };
 
-        window.openJsonModal = () => {
+        const _openJsonModal = () => {
             document.getElementById('json-error-msg').classList.add('hidden');
             document.getElementById('json-editor-textarea').value = JSON.stringify(seasonData, null, 2);
             const m = document.getElementById('json-modal'); m.classList.remove('hidden'); m.classList.add('flex');
         };
 
+        window.openJsonModal = () => {
+            if (!isAdmin()) return;
+            _openJsonModal();
+        };
+
         window.saveSeasonJson = () => {
+            if (!isAdmin()) return;
             try {
                 const parsed = JSON.parse(document.getElementById('json-editor-textarea').value);
                 seasonData = Object.assign({}, cloneData(DEFAULT_SEASON_DATA), parsed, { heroNextMatch: Object.assign({}, cloneData(DEFAULT_SEASON_DATA.heroNextMatch), parsed.heroNextMatch || {}) });
@@ -1165,6 +1211,7 @@
         };
 
         window.publishSeasonFirestore = async () => {
+            if (!isAdmin()) return;
             try {
                 const parsed = JSON.parse(document.getElementById('json-editor-textarea').value);
                 seasonData = Object.assign({}, cloneData(DEFAULT_SEASON_DATA), parsed, { heroNextMatch: Object.assign({}, cloneData(DEFAULT_SEASON_DATA.heroNextMatch), parsed.heroNextMatch || {}) });
@@ -1180,6 +1227,7 @@
         };
 
         window.resetSeasonJson = () => {
+            if (!isAdmin()) return;
             seasonData = cloneData(DEFAULT_SEASON_DATA);
             try { localStorage.removeItem(STORAGE_KEY); } catch {}
             document.getElementById('json-editor-textarea').value = JSON.stringify(seasonData, null, 2);
@@ -1221,6 +1269,19 @@
         });
         document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => mobileMenu.classList.add('hidden')));
 
+        window.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.altKey && e.key.toLowerCase() === 'a') {
+                e.preventDefault();
+                if (isAdmin()) {
+                    sessionStorage.removeItem(ADMIN_SESSION_KEY);
+                    applyAdminVisibility();
+                    showToast('Modo Público', 'Controlos de administrador ocultados.');
+                } else {
+                    promptAdminUnlock();
+                }
+            }
+        });
+
         window.addEventListener('scroll', () => {
             const scrollPos = window.scrollY;
             document.getElementById('back-to-top-btn')?.classList.toggle('hidden', scrollPos <= 450);
@@ -1247,8 +1308,15 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             document.getElementById('current-year').textContent = new Date().getFullYear();
+            applyAdminVisibility();
             applySeasonDataToUI('local');
             initSnow();
+
+            const params = new URLSearchParams(window.location.search);
+            if (params.get('admin') === '1' && !isAdmin()) {
+                promptAdminUnlock();
+            }
+
             try {
                 const app = getApps().length ? getApps()[0] : initializeApp(FIREBASE_CONFIG);
                 db = getFirestore(app);
